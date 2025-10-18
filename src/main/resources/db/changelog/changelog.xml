@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.8.xsd">
+
+    <!-- Create employee table -->
+    <changeSet id="1" author="admin">
+        <createTable tableName="employeeliquibase">
+            <column name="id" type="int">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="name" type="varchar(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="email" type="varchar(255)">
+                <constraints unique="true"/>
+            </column>
+        </createTable>
+    </changeSet>
+
+    <!-- Add departmentliquibase table -->
+    <changeSet id="6" author="admin">
+        <createTable tableName="departmentliquibase">
+            <column name="id" type="int">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="name" type="varchar(255)">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+    </changeSet>
+
+    <!-- Add foreign key to employeeliquibase -->
+    <changeSet id="7" author="admin">
+        <addForeignKeyConstraint
+                baseTableName="employeeliquibase"
+                baseColumnNames="department_id"
+                referencedTableName="departmentliquibase"
+                referencedColumnNames="id"
+                constraintName="fk_employee_department"/>
+    </changeSet>
+
+    <!-- Other changesets (e.g., modify column, drop column, etc.) -->
+    <!-- Add other changesets for modifications as needed -->
+
+</databaseChangeLog>
